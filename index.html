@@ -9,14 +9,15 @@
   <meta property="og:title" content="Universal Indonesia Sworn Translator">
   <meta property="og:description" content="Your Official Translation Partner. Terjemahan tersumpah untuk studi, visa, kerja & bisnis ke luar negeri.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://universal-indonesia-translator.vercel.app/">
-  <meta property="og:image" content="https://universal-indonesia-translator.vercel.app/assets/og-image.png">
-  <link rel="canonical" href="https://universal-indonesia-translator.vercel.app/">
+  <meta property="og:url" content="https://www.uisworntranslator.com/">
+  <meta property="og:image" content="https://www.uisworntranslator.com/assets/og-image.png">
+  <link rel="canonical" href="https://www.uisworntranslator.com/">
   <link rel="icon" href="assets/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -36,13 +37,31 @@
     "areaServed": "ID"
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17929988768"></script>
+  <!-- Google tag (gtag.js): queued immediately, library loaded after page load so it doesn't compete with rendering -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-17929988768');
+    (function () {
+      var loaded = false;
+      function loadGtag() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17929988768';
+        document.head.appendChild(s);
+      }
+      window.loadGtag = loadGtag;
+      window.addEventListener('load', function () {
+        if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 2500 });
+        else setTimeout(loadGtag, 1500);
+      });
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (e) {
+        window.addEventListener(e, loadGtag, { once: true, passive: true });
+      });
+    })();
   </script>
 </head>
 <body>
@@ -51,7 +70,7 @@
   <header class="header" id="top">
     <div class="container header__inner">
       <a href="#top" class="brand" aria-label="Universal Indonesia Sworn Translator - Beranda">
-        <img src="assets/logo.png" alt="Universal Indonesia Sworn Translator" class="brand__logo" width="640" height="212">
+        <img src="assets/logo-450.webp" srcset="assets/logo-300.webp 300w, assets/logo-450.webp 450w" sizes="(max-width: 560px) 128px, 170px" alt="Universal Indonesia Sworn Translator" class="brand__logo" width="450" height="148" fetchpriority="high">
       </a>
       <nav class="nav" id="nav" aria-label="Navigasi utama">
         <a href="#layanan">Layanan</a>
@@ -218,7 +237,7 @@
               <li>Layout mengikuti dokumen asli</li>
               <li>Softcopy PDF + hardcopy</li>
             </ul>
-            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Terjemahan Tersumpah.">Tanya layanan ini →</a>
+            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Terjemahan Tersumpah.">Tanya Terjemahan Tersumpah →</a>
           </article>
           <article class="card service service--featured">
             <span class="badge">Paling dicari</span>
@@ -230,7 +249,7 @@
               <li>Prosesnya kami pandu dari awal</li>
               <li>Status pengurusan selalu di-update</li>
             </ul>
-            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Apostille & Legalisasi.">Tanya layanan ini →</a>
+            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Apostille & Legalisasi.">Tanya Apostille &amp; Legalisasi →</a>
           </article>
           <article class="card service">
             <div class="service__icon">🎙️</div>
@@ -241,7 +260,7 @@
               <li>Konsekutif untuk rapat</li>
               <li>Pendampingan notaris &amp; pengadilan</li>
             </ul>
-            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Interpreter.">Tanya layanan ini →</a>
+            <a href="#" class="link" data-wa="Halo, saya mau tanya layanan Interpreter.">Tanya layanan Interpreter →</a>
           </article>
         </div>
       </div>
@@ -493,17 +512,17 @@
     <div class="container footer__grid">
       <div>
         <div class="footer__logo">
-          <img src="assets/logo.png" alt="Universal Indonesia Sworn Translator" width="640" height="212" loading="lazy">
+          <img src="assets/logo-300.webp" srcset="assets/logo-300.webp 300w, assets/logo-450.webp 450w" sizes="164px" alt="Universal Indonesia Sworn Translator" width="300" height="99" loading="lazy" decoding="async">
         </div>
         <p class="tagline">Your Official Translation Partner</p>
       </div>
       <div>
-        <h4>Kontak</h4>
+        <h3 class="footer__title">Kontak</h3>
         <p><a href="#" data-wa="Halo Universal Indonesia, saya mau konsultasi.">WhatsApp: 0817-854-777</a><br>
         <a href="tel:+622172734335">Telp: (021) 7273 4335</a></p>
       </div>
       <div>
-        <h4>Alamat</h4>
+        <h3 class="footer__title">Alamat</h3>
         <p>UI Works Co-Working Space, Gedung Pusat Perpustakaan UI, Lantai Mezzanine, Kampus UI, Depok, Jawa Barat 16424</p>
       </div>
     </div>
